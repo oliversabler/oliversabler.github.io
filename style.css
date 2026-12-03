@@ -43,6 +43,13 @@ h1::after {
   50% { opacity: 0; }
 }
 
+.santa-sleigh {
+  width: min(384px, 94vw);
+  height: auto;
+  margin-bottom: 1em;
+  image-rendering: pixelated;
+}
+
 nav {
   display: flex;
   align-items: center;
@@ -88,6 +95,7 @@ nav {
     animation: none;
   }
 
+  .santa-sleigh,
   .snow {
     display: none;
   }
