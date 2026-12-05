@@ -19,14 +19,23 @@ function randomSource(seed) {
 function puzzles(year, day) {
   const random = randomSource(year * 100 + day);
   const pick = count => Math.floor(random() * count);
+  const operands = 2 + Math.floor((day - 1) / 8);
+  const mixed = (day - 1) % 8 >= 4;
   const problems = [];
   while (problems.length < problemsPerDay) {
-    let answer = pick(11);
+    // Alternate the first sign in mixed rounds so both operations get practice.
+    const startWithMinus = mixed && problems.length % 2 === 1;
+    const firstMax = mixed ? 9 : 10 - (operands - 1);
+    let answer = pick(firstMax + 1) + (startWithMinus ? 1 : 0);
     let text = String(answer);
-    const operands = 2 + pick(3);
     for (let i = 1; i < operands; i++) {
-      const add = answer === 0 || (answer < 10 && random() < 0.5);
-      const amount = 1 + pick(add ? 10 - answer : answer);
+      let add = true;
+      if (mixed) {
+        add = i === 1 ? !startWithMinus : answer === 0 || (answer < 10 && random() < 0.5);
+      }
+      // In plus-only rounds each remaining term needs at least one.
+      const reserve = mixed ? 0 : operands - i - 1;
+      const amount = 1 + pick(add ? 10 - answer - reserve : answer);
       text += ` ${add ? "+" : "−"} ${amount}`;
       answer += add ? amount : -amount;
     }
