@@ -4,7 +4,8 @@ body{margin:0;background:radial-gradient(ellipse at top,#273b53,transparent 65%)
 header,main{max-width:1080px;margin:auto;padding:0 24px}
 header{display:flex;align-items:center;gap:12px;height:70px;font-size:.81rem;font-weight:bold;letter-spacing:1.6px}
 .badge{background:#a53041;color:var(--gold);border:2px solid #e97873;padding:2px 6px;font-size:20px;box-shadow:3px 3px #081727}
-.banner{position:relative;isolation:isolate;overflow:hidden;border:3px solid #526782;background:#243451;box-shadow:5px 5px #0e1929}
+.banner,.counter{box-shadow:5px 5px #0e1929}
+.banner{position:relative;isolation:isolate;overflow:hidden;border:3px solid #526782;background:#243451}
 #village{position:absolute;width:100%;height:100%;inset:0;image-rendering:pixelated;z-index:-1}
 .intro{padding:30px 32px 32px;background:linear-gradient(90deg,#202f4a 5%,#202f4aea 38%,transparent 73%)}
 small{font-size:.72rem;letter-spacing:1.7px;font-weight:bold;color:var(--mint)}
