@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18253b">
+  <title>Nordpolens matteklubb</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="motifs.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header><span class="badge" aria-hidden="true">✦</span> NORDPOLENS MATTEKLUBB</header>
+  <main>
+    <section class="banner">
+      <canvas id="village" width="520" height="122" aria-hidden="true"></canvas>
+      <div class="intro"><small>POLARARKADEN &nbsp; / &nbsp; JULSPECIAL</small>
+        <h1>Julens<br>matteäventyr<span>.</span></h1>
+        <p>24 luckor. Tio tal i varje. Hur många stjärnor kan du samla?</p>
+      </div>
+    </section>
+    <section aria-labelledby="calendar-title">
+      <div class="section-head"><small>DECEMBER <span id="year"></span></small><h2 id="calendar-title">Adventskalendern</h2></div>
+      <div class="counter">
+        <strong>Dina stjärnor</strong> <span id="stars"></span> av 24
+        <div id="star-bar" aria-hidden="true"></div>
+      </div>
+      <p class="hint" id="hint"></p>
+      <div id="doors"></div>
+    </section>
+  </main>
+  <dialog id="quiz" aria-labelledby="day-title">
+     <button id="close" aria-label="Stäng luckan">×</button>
+     <small>POST FRÅN NORDPOLEN</small>
+    <h2 id="day-title"></h2>
+    <div id="play">
+       <p id="step"></p><progress id="progress" aria-label="Antal lösta tal"></progress>
+      <h3 id="problem" tabindex="-1"></h3>
+      <div id="choices" aria-labelledby="problem"></div>
+      <p id="feedback" role="status"></p>
+    </div>
+     <div id="win" hidden><div class="big-star" aria-hidden="true">★</div><h3>Du fick en stjärna!</h3><p>Du klarade luckan. Bra jobbat!</p><button id="back">Till kalendern</button></div>
+  </dialog>
+</body>
+</html>

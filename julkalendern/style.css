@@ -1,0 +1,51 @@
+:root{color-scheme:dark;--night:#162338;--ink:#fff5d9;--mint:#9ae4c8;--gold:#ffcf62;font-family:"Courier New",monospace;color:var(--ink);background:var(--night)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#273b53,transparent 65%)}
+header,main{max-width:1080px;margin:auto;padding:0 24px}
+header{display:flex;align-items:center;gap:12px;height:70px;font-size:.81rem;font-weight:bold;letter-spacing:1.6px}
+.badge{background:#a53041;color:var(--gold);border:2px solid #e97873;padding:2px 6px;font-size:20px;box-shadow:3px 3px #081727}
+.banner{position:relative;isolation:isolate;overflow:hidden;border:3px solid #526782;background:#243451;box-shadow:5px 5px #0e1929}
+#village{position:absolute;width:100%;height:100%;inset:0;image-rendering:pixelated;z-index:-1}
+.intro{padding:30px 32px 32px;background:linear-gradient(90deg,#202f4a 5%,#202f4aea 38%,transparent 73%)}
+small{font-size:.72rem;letter-spacing:1.7px;font-weight:bold;color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.5rem,5.4vw,4.4rem);line-height:.96;letter-spacing:-.07em;text-shadow:3px 3px #815044;margin:15px 0}
+h1 span,.counter b,.big-star{color:var(--gold)}
+.intro p,.hint{font:1rem/1.5 system-ui,sans-serif;color:#d4dfeb}
+.section-head{margin:32px 0 12px}
+h2{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-1.6px;margin-top:4px}
+.counter{border:2px solid #52647a;padding:10px 12px;margin-bottom:12px;background:#203048;font-size:.86rem}
+#star-bar{display:grid;grid-template-columns:repeat(24,1fr);margin-top:5px;text-align:center;color:#8da2b8;font-size:1.35rem}
+#star-bar .earned{color:var(--gold)}
+@media(max-width:620px){#star-bar{grid-template-columns:repeat(12,1fr)}}
+#doors{display:grid;grid-template-columns:repeat(6,1fr);gap:13px;margin:18px 0 42px}
+button{font:inherit;color:inherit;cursor:pointer}
+.door{--face:#a43b49;--rim:#e37a78;position:relative;background:var(--face);border:3px solid var(--rim);box-shadow:inset 0 -5px #0003,3px 3px #0c1829;min-height:96px;text-align:left;padding:9px 13px 15px}
+.door:nth-child(3n+2){--face:#256456;--rim:#6cb89c}
+.door:nth-child(3n){--face:#365a81;--rim:#80a7cc}
+.door:after{content:"";position:absolute;right:9px;bottom:15px;width:5px;height:7px;background:#ffd994;box-shadow:2px 2px #0004}
+.door strong,.door span{display:block}
+.hatch-motif{display:block;width:64px;max-width:100%;height:auto;margin:0 auto 4px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 #17233899)}
+.door strong{font-size:2rem;line-height:1.15}
+.door span{font-size:.67rem;font-weight:bold;letter-spacing:.6px}
+.door.complete{--face:#ffcf62;--rim:#fff0ad;color:#483419}
+.door.complete:after{display:none}
+.door i{position:absolute;right:8px;top:6px;font-style:normal;font-size:1.65rem;color:#704015}
+.door:disabled{filter:saturate(.6);cursor:default}
+.door:not(:disabled):hover,#choices button:enabled:hover,#back:hover{filter:brightness(1.16)}
+button:focus-visible{outline:3px dashed var(--gold);outline-offset:3px}
+dialog{width:min(440px,93vw);padding:36px 22px 24px;text-align:center;background:#22344c;color:var(--ink);border:4px solid #84bcad;box-shadow:7px 7px #091321}
+dialog::backdrop{background:#091222d9}
+#close{position:absolute;top:4px;right:7px;border:0;background:transparent;font-size:1.7rem}
+#step,#win p{margin:16px 0 8px}
+progress{width:80%;height:10px;accent-color:var(--mint)}
+h3{font-size:clamp(1.35rem,5.4vw,2.1rem);margin:24px 0;letter-spacing:-.07em}
+#choices{display:flex;gap:12px;justify-content:center}
+#choices button,#back{background:#286154;border:2px solid #83c6a9;box-shadow:3px 3px #101e30;padding:10px 16px;font-weight:bold}
+#choices button{min-width:60px;font-size:1.4rem}
+#choices button:disabled{background:#41454b;border-color:#747980;color:#c5c8cb;box-shadow:none;cursor:default}
+#feedback{min-height:2.5em;margin-top:16px;color:var(--gold)}
+.big-star{font-size:5rem;margin-top:14px;text-shadow:4px 4px #a66731}
+#back{margin-top:16px}
+@media(max-width:720px){#doors{grid-template-columns:repeat(4,1fr)}.intro{padding:24px;background:linear-gradient(90deg,#202f4af5,#202f4a99 65%,transparent)}}
+@media(max-width:470px){header,main{padding:0 14px}#doors{grid-template-columns:repeat(3,1fr);gap:9px}.counter{padding:7px;font-size:.75rem}.intro p{max-width:220px}.door{min-height:82px}}
