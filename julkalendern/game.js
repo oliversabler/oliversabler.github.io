@@ -174,6 +174,8 @@ function showProblem() {
       if (solved[activeDay - 1] < problemsPerDay) {
         $("feedback").textContent = "Rätt! Här kommer nästa tal.";
         $("problem").focus();
+      } else {
+        refresh();
       }
     };
     return button;
