@@ -13,9 +13,23 @@ body {
   gap: 1rem;
   align-items: center;
   justify-content: center;
-  background-color: #0b0c1c;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 1rem 0 max(1rem, 12rem - 24dvh);
+  background: linear-gradient(#0b0c1c 25%, #171638 63%, #42376e 89%, #8975b8);
   color: #fefefe;
   font-family: "Perfect DOS VGA 437", monospace;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(26dvh, 260px);
+  background: url("winter.png") 25% bottom / max(100%, min(227dvh, 2270px)) 100% no-repeat;
+  image-rendering: pixelated;
+  z-index: -2;
 }
 
 a {
@@ -71,22 +85,11 @@ nav {
 .snow {
   position: fixed;
   inset: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  user-select: none;
-  color: #fefefe;
-}
-
-.snow span {
-  position: absolute;
-  top: -1em;
-  animation: snowfall linear infinite;
-}
-
-@keyframes snowfall {
-  to {
-    transform: translate(var(--drift), calc(100vh + 2em)) rotate(var(--rotation));
-  }
+  image-rendering: pixelated;
+  z-index: -1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,8 +97,7 @@ nav {
     animation: none;
   }
 
-  .santa-sleigh,
-  .snow {
+  .santa-sleigh {
     display: none;
   }
 }
