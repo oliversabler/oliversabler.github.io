@@ -29,11 +29,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hatch-motif{display:block;width:64px;max-width:100%;height:auto;margin:0 auto 4px;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 #17233899)}
 .door strong{font-size:2rem;line-height:1.15}
 .door span{font-size:.67rem;font-weight:bold;letter-spacing:.6px}
-.door.complete{--face:#ffcf62;--rim:#fff0ad;color:#483419}
+.door.complete{background-color:var(--gold);border-color:#fff0ad;color:#483419}
 .door.complete:after{display:none}
 .door i{position:absolute;right:8px;top:6px;font-style:normal;font-size:1.65rem;color:#704015}
 .door:disabled{filter:saturate(.6);cursor:default}
-.door:not(:disabled):hover,#choices button:enabled:hover,#back:hover{filter:brightness(1.16)}
+.door:enabled:not(.complete):hover,#choices button:enabled:hover,#back:hover{filter:brightness(1.16)}
 button:focus-visible{outline:3px dashed var(--gold);outline-offset:3px}
 dialog{width:min(440px,93vw);padding:36px 22px 24px;text-align:center;background:#22344c;color:var(--ink);border:4px solid #84bcad;box-shadow:7px 7px #091321}
 dialog::backdrop{background:#091222d9}

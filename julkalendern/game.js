@@ -21,28 +21,67 @@ function puzzles(year, day) {
   const pick = count => Math.floor(random() * count);
   const operands = 2 + Math.floor((day - 1) / 8);
   const mixed = (day - 1) % 8 >= 4;
+  const maxAnswer = operands === 2 ? 10 : 20;
+  const take = pool => pool.splice(pick(pool.length), 1)[0];
+  const targets = [];
+  function sample(min, max, count) {
+    const pool = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+    for (let i = 0; i < count; i++) targets.push(take(pool));
+  }
+  // Pick distinct low, middle and high answers before building the expressions.
+  const lowEnd = operands === 2 ? 3 : 6;
+  const highStart = operands === 2 ? 8 : 14;
+  sample(mixed ? 0 : operands - 1, lowEnd, 3);
+  sample(lowEnd + 1, highStart - 1, 4);
+  sample(highStart, maxAnswer, 3);
+
+  // A leading subtraction can reach at most 9 − 1 plus the remaining digits.
+  const minusTargets = [];
+  if (mixed) {
+    const eligible = targets.filter(n => n <= 8 + 9 * (operands - 2));
+    // With just two operands, only subtraction can give zero.
+    if (operands === 2 && eligible.includes(0)) {
+      eligible.splice(eligible.indexOf(0), 1);
+      minusTargets.push(0);
+    }
+    while (minusTargets.length < problemsPerDay / 2) minusTargets.push(take(eligible));
+  }
+  const plusTargets = targets.filter(n => !minusTargets.includes(n));
   const problems = [];
   while (problems.length < problemsPerDay) {
-    // Alternate the first sign in mixed rounds so both operations get practice.
     const startWithMinus = mixed && problems.length % 2 === 1;
-    const firstMax = mixed ? 9 : 10 - (operands - 1);
-    let answer = pick(firstMax + 1) + (startWithMinus ? 1 : 0);
-    let text = String(answer);
-    for (let i = 1; i < operands; i++) {
-      let add = true;
-      if (mixed) {
-        add = i === 1 ? !startWithMinus : answer === 0 || (answer < 10 && random() < 0.5);
+    const answer = take(startWithMinus ? minusTargets : plusTargets);
+    let text;
+    if (mixed) {
+      // Try a random prefix until one nonzero digit can finish the expression.
+      let total;
+      do {
+        total = startWithMinus ? 1 + pick(9) : pick(10);
+        text = String(total);
+        for (let i = 1; i < operands - 1; i++) {
+          const add = i === 1 ? !startWithMinus : total === 0 || (total < maxAnswer && random() < 0.5);
+          const amount = 1 + pick(Math.min(9, add ? maxAnswer - total : total));
+          text += ` ${add ? "+" : "−"} ${amount}`;
+          total += add ? amount : -amount;
+        }
+      } while (total === answer || Math.abs(answer - total) > 9 ||
+               (operands === 2 && (total > answer) !== startWithMinus));
+      text += ` ${total < answer ? "+" : "−"} ${Math.abs(answer - total)}`;
+    } else {
+      let remaining = answer;
+      const terms = [];
+      for (let i = operands - 1; i >= 0; i--) {
+        const min = Math.max(terms.length ? 1 : 0, remaining - 9 * i);
+        const max = Math.min(9, remaining - i);
+        const digit = min + pick(max - min + 1);
+        terms.push(digit);
+        remaining -= digit;
       }
-      // In plus-only rounds each remaining term needs at least one.
-      const reserve = mixed ? 0 : operands - i - 1;
-      const amount = 1 + pick(add ? 10 - answer - reserve : answer);
-      text += ` ${add ? "+" : "−"} ${amount}`;
-      answer += add ? amount : -amount;
+      text = terms.join(" + ");
     }
-    if (problems.some(problem => problem.text === text)) continue;
     const choices = [];
     while (choices.length < 2) {
-      const wrong = pick(11);
+      const wrong = pick(maxAnswer + 1);
       if (wrong !== answer && !choices.includes(wrong)) choices.push(wrong);
     }
     choices.splice(pick(3), 0, answer);
